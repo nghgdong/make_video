@@ -1,0 +1,238 @@
+{
+  "chrome": {
+    "channel": "chrome",
+    "userDataDir": "browser-profile/grok-chrome",
+    "headless": false,
+    "slowMoMs": 80,
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    }
+  },
+  "inputFile": "input/topic.txt",
+  "outputDir": "output",
+  "topics": {
+    "separator": "blank-line"
+  },
+  "video": {
+    "resolution": "720p",
+    "duration": "10s",
+    "sceneCount": 1
+  },
+  "grok": {
+    "chatUrl": "https://grok.com/",
+    "videoUrl": "https://grok.com/imagine",
+    "selectors": {
+      "chatInput": [
+        {
+          "kind": "css",
+          "value": "[contenteditable='true']"
+        },
+        {
+          "kind": "css",
+          "value": "[contenteditable='plaintext-only']"
+        },
+        {
+          "kind": "css",
+          "value": "textarea:not([aria-hidden='true'])"
+        },
+        {
+          "kind": "role",
+          "role": "textbox",
+          "name": "/ask|message|prompt|grok/i"
+        }
+      ],
+      "sendButton": [
+        {
+          "kind": "role",
+          "role": "button",
+          "name": "/send|submit|generate/i"
+        },
+        {
+          "kind": "css",
+          "value": "button[aria-label*='Send' i]"
+        },
+        {
+          "kind": "css",
+          "value": "button[aria-label*='Submit' i]"
+        }
+      ],
+      "assistantMessages": [
+        {
+          "kind": "css",
+          "value": "main [data-testid='assistant-message']"
+        },
+        {
+          "kind": "css",
+          "value": "main [data-testid*='assistant' i]"
+        },
+        {
+          "kind": "css",
+          "value": "main [data-testid*='message' i]"
+        },
+        {
+          "kind": "css",
+          "value": "main article"
+        },
+        {
+          "kind": "css",
+          "value": "main"
+        }
+      ]
+    },
+    "videoSelectors": {
+      "videoModeButton": [
+        {
+          "kind": "role",
+          "role": "radio",
+          "name": "/video/i"
+        },
+        {
+          "kind": "text",
+          "value": "/^Video$/i"
+        }
+      ],
+      "resolutionButton": [
+        {
+          "kind": "role",
+          "role": "radio",
+          "name": "/^720p$/i"
+        },
+        {
+          "kind": "role",
+          "role": "button",
+          "name": "/^720p$/i"
+        },
+        {
+          "kind": "text",
+          "value": "/^720p$/i"
+        }
+      ],
+      "durationButton": [
+        {
+          "kind": "role",
+          "role": "radio",
+          "name": "/^10s$/i"
+        },
+        {
+          "kind": "role",
+          "role": "button",
+          "name": "/^10s$/i"
+        },
+        {
+          "kind": "text",
+          "value": "/^10s$/i"
+        }
+      ],
+      "promptInput": [
+        {
+          "kind": "css",
+          "value": "[contenteditable='true']"
+        },
+        {
+          "kind": "css",
+          "value": "[contenteditable='plaintext-only']"
+        },
+        {
+          "kind": "css",
+          "value": "textarea:not([aria-hidden='true'])"
+        },
+        {
+          "kind": "role",
+          "role": "textbox",
+          "name": "/prompt|describe|ask|message/i"
+        }
+      ],
+      "generateButton": [
+        {
+          "kind": "role",
+          "role": "button",
+          "name": "/generate|create|send|submit/i"
+        },
+        {
+          "kind": "css",
+          "value": "button[aria-label*='Generate' i]"
+        },
+        {
+          "kind": "css",
+          "value": "button[aria-label*='Send' i]"
+        }
+      ],
+      "downloadButton": [
+        {
+          "kind": "role",
+          "role": "button",
+          "name": "/download/i"
+        },
+        {
+          "kind": "role",
+          "role": "link",
+          "name": "/download/i"
+        },
+        {
+          "kind": "css",
+          "value": "a[download]"
+        },
+        {
+          "kind": "css",
+          "value": "button[aria-label*='Download' i]"
+        }
+      ],
+      "videoElement": [
+        {
+          "kind": "css",
+          "value": "video"
+        }
+      ]
+    },
+    "humanIntervention": {
+      "urlPatterns": [
+        "/login",
+        "/signin",
+        "/sign-in"
+      ],
+      "textPatterns": [
+        "/cloudflare/i",
+        "/security verification/i",
+        "/verify you are human/i",
+        "/checking your browser/i",
+        "/log in/i",
+        "/sign in/i"
+      ]
+    }
+  },
+  "timeouts": {
+    "pageLoadMs": 60000,
+    "selectorMs": 20000,
+    "scriptResponseMs": 180000,
+    "videoGenerationMs": 900000,
+    "downloadMs": 180000,
+    "responseStableMs": 2500
+  },
+  "retry": {
+    "scriptAttempts": 2,
+    "videoAttempts": 5,
+    "videoRetryDelayMs": 300000,
+    "downloadAttempts": 2
+  },
+  "batch": {
+    "resume": true,
+    "skipCompleted": true,
+    "cooldownBetweenScenesMs": 30000,
+    "cooldownBetweenTopicsMs": 120000,
+    "saveDebugArtifactsOnError": true,
+    "debugArtifactsDir": "debug",
+    "debugArtifactsIncludeHtml": true,
+    "debugArtifactsMaxTextChars": 50000
+  },
+  "merge": {
+    "enabled": false,
+    "ffmpegPath": "ffmpeg",
+    "ffprobePath": "ffprobe",
+    "outputFile": "clip_10s.mp4",
+    "targetDurationSeconds": 10,
+    "durationToleranceSeconds": 0.75,
+    "adjustToTargetDuration": true,
+    "timeoutMs": 600000
+  }
+}

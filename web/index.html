@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Grok Video Tool</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Grok Video Tool</h1>
+        <p id="runMeta">San sang</p>
+      </div>
+      <div class="actions">
+        <button id="refreshButton" type="button">Refresh</button>
+        <button id="cleanButton" type="button" disabled>Clean Completed</button>
+        <button id="stopButton" type="button" class="danger" disabled>Stop</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel setup-panel">
+        <div class="field">
+          <label for="topicsInput">Chu de</label>
+          <textarea id="topicsInput" spellcheck="false"></textarea>
+        </div>
+
+        <div class="control-grid">
+          <fieldset>
+            <legend>Do phan giai</legend>
+            <div class="segmented" data-group="resolution">
+              <button type="button" data-value="480p">480p</button>
+              <button type="button" data-value="720p">720p</button>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Thoi gian</legend>
+            <div class="segmented" data-group="duration">
+              <button type="button" data-value="6s">6s</button>
+              <button type="button" data-value="10s">10s</button>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Do dai clip</legend>
+            <div class="segmented" data-group="clipMode">
+              <button type="button" data-value="short">1 canh</button>
+              <button type="button" data-value="long">6 canh</button>
+            </div>
+          </fieldset>
+        </div>
+
+        <button id="runButton" type="button" class="primary">Run</button>
+        <p id="formError" class="error-line"></p>
+      </section>
+
+      <section class="panel status-panel">
+        <div class="stats">
+          <div>
+            <span>Pending</span>
+            <strong id="pendingCount">0</strong>
+          </div>
+          <div>
+            <span>Running</span>
+            <strong id="runningCount">0</strong>
+          </div>
+          <div>
+            <span>Done</span>
+            <strong id="doneCount">0</strong>
+          </div>
+          <div>
+            <span>Failed</span>
+            <strong id="failedCount">0</strong>
+          </div>
+        </div>
+
+        <div class="progress">
+          <div id="progressBar"></div>
+        </div>
+
+        <div class="current">
+          <span id="currentStep">No run</span>
+          <strong id="currentTopic">-</strong>
+        </div>
+
+        <div id="topicList" class="topic-list"></div>
+      </section>
+
+      <section class="panel log-panel">
+        <div class="log-head">
+          <h2>Log</h2>
+          <span id="processState">Idle</span>
+        </div>
+        <pre id="logOutput"></pre>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

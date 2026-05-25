@@ -1,0 +1,8 @@
+node_modules/
+output/
+browser-profile/
+config.local.json
+.codegraph/
+.playwright-mcp/
+input/ui-topics.txt
+*.log

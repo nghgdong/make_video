@@ -1,0 +1,22 @@
+{
+  "name": "grok-web-video-tool",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Automate Grok Web to turn text topics into 10-second video clips.",
+  "scripts": {
+    "start": "node src/index.js",
+    "auto": "node src/auto.js",
+    "auto:short": "node src/auto.js --short",
+    "auto:long": "node src/auto.js --long --duration 10s --resolution 720p",
+    "ui": "node src/web.js",
+    "merge": "node src/index.js --merge-only",
+    "check": "node --check src/index.js && node --check src/web.js && node --check src/auto.js"
+  },
+  "dependencies": {
+    "playwright": "^1.53.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
